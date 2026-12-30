@@ -33,26 +33,59 @@ class CLITests(unittest.TestCase):
         env.update(CGO_ENABLED="0", GOTOOLCHAIN="local", GOPROXY="off", GOSUMDB="off")
         subprocess.run(["go", "build", "-tags", "testhooks", "-o", str(cls.executable), "."],
                        cwd=ROOT / "cli", env=env, check=True)
-        cls.fake = root / "fake-firebase"
-        cls.fake.write_text(textwrap.dedent("""\
-            #!/usr/bin/env python3
-            import json, os, sys, time
-            args = sys.argv[1:]
-            if args[:1] == ["--version"]:
-                print("16.0.1"); raise SystemExit(0)
-            if args[:1] == ["functions:log"]:
-                time.sleep(2)
-            if args[:1] == ["functions:list"]:
-                print(json.dumps({"status": "error", "error": "not authorized"}))
-                raise SystemExit(1)
-            if args[:1] == ["projects:list"]:
-                print(json.dumps({"status": "success", "result": [{"projectId": "demo-project", "displayName": "Demo"}]}))
-            elif args[:1] == ["database:set"]:
-                print(json.dumps({"status": "success", "result": {"done": True, "path": args[1]}}))
-            else:
-                print(json.dumps({"status": "success", "result": {"command": args[0] if args else ""}}))
-            print("Authorization: Bearer secret-token-value", file=sys.stderr)
+        fake_source = root / "fake_firebase.go"
+        fake_source.write_text(textwrap.dedent("""\
+            package main
+
+            import (
+                "encoding/json"
+                "fmt"
+                "os"
+                "time"
+            )
+
+            func emit(value any) {
+                _ = json.NewEncoder(os.Stdout).Encode(value)
+            }
+
+            func main() {
+                args := os.Args[1:]
+                command := ""
+                if len(args) > 0 {
+                    command = args[0]
+                }
+                switch command {
+                case "--version":
+                    fmt.Println("16.0.1")
+                case "functions:log":
+                    time.Sleep(2 * time.Second)
+                case "functions:list":
+                    emit(map[string]any{"status": "error", "error": "not authorized"})
+                    fmt.Fprintln(os.Stderr, "Authorization: Bearer secret-token-value")
+                    os.Exit(1)
+                case "projects:list":
+                    emit(map[string]any{"status": "success", "result": []any{
+                        map[string]any{"projectId": "demo-project", "displayName": "Demo"},
+                    }})
+                case "database:set":
+                    path := ""
+                    if len(args) > 1 {
+                        path = args[1]
+                    }
+                    emit(map[string]any{"status": "success", "result": map[string]any{
+                        "done": true, "path": path,
+                    }})
+                default:
+                    emit(map[string]any{"status": "success", "result": map[string]any{
+                        "command": command,
+                    }})
+                }
+                fmt.Fprintln(os.Stderr, "Authorization: Bearer secret-token-value")
+            }
             """))
+        cls.fake = root / ("fake-firebase.exe" if os.name == "nt" else "fake-firebase")
+        subprocess.run(["go", "build", "-o", str(cls.fake), str(fake_source)],
+                       cwd=root, env=env, check=True)
         cls.fake.chmod(0o755)
         shutil.copy2(cls.executable, root / "firebase-agent-sidecar")
         shutil.copy2(cls.fake, root / "firebase")
