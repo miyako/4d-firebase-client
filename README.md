@@ -47,8 +47,7 @@ $result:=$tool.projects.list(New object)
 
 Class documentation is under
 [Documentation/Classes](component/4d-firebase-client/Documentation/Classes/Tools.md).
-The machine-readable contract is in [contracts](contracts/README.md), and the
-adoption evidence is under [adoption-gates](adoption-gates/README.md).
+The machine-readable contract is in [contracts](contracts/README.md).
 
 ## Commands and errors
 
