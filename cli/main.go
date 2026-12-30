@@ -25,7 +25,7 @@ func errorLine(code, message string) []byte {
 func main() {
 	args := os.Args[1:]
 	if len(args) >= 1 && args[0] == "--version" {
-		fmt.Println(`{"protocol":1,"version":"` + agentVersion + `"}`)
+		fmt.Printf("{\"protocol\":1,\"version\":\"%s\"}\n", agentVersion)
 		return
 	}
 	if len(args) == 3 && args[0] == "inspect" && args[1] == "--text" {
