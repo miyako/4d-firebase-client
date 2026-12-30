@@ -69,8 +69,12 @@ If ($result.ok | ($result.error.code#"invalid_arguments"))
 	$report.success:=False
 End if
 $result:=$tool.version()
+$result.value.version:=$result.value.agent
 $report.version:=$result
 If (Not($result.ok))
+	$report.success:=False
+End if
+If ($result.value.version # "0.1.0")
 	$report.success:=False
 End if
 HOST_Phase:="missing executable"

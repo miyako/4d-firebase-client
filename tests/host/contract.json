@@ -39,6 +39,10 @@
         "equals": 1
       },
       {
+        "path": "/version/value/version",
+        "equals": "0.1.0"
+      },
+      {
         "path": "/version/value/upstream",
         "equals": "v16.0.1"
       }

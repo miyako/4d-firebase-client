@@ -13,6 +13,10 @@ The manifest records `"tag": "0.1.0"` and this component is not published by
 the normal build. The legacy prefixed tag `v0.1.0` is rejected; a build of that
 release must use the prefix-free tag `0.1.0`.
 
+| Probe | Output |
+| --- | --- |
+| `firebase-agent --version` | `{"protocol":1,"version":"0.1.0"}` |
+
 ## Architecture
 
 * 4D classes validate host input and launch `firebase-agent` with

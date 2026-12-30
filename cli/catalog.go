@@ -92,7 +92,7 @@ func buildCommand(request finiteRequest) (*builtCommand, error) {
 		}
 		if request.Command == "tools.version" {
 			payload, _ := json.Marshal(map[string]any{
-				"agent": agentVersion, "upstream": upstreamVersion(), "protocol": protocolVersion,
+				"agent": cliVersion, "upstream": upstreamVersion(), "protocol": protocolVersion,
 				"catalog": len(catalogIDs("")),
 			})
 			built.value = payload
@@ -100,7 +100,7 @@ func buildCommand(request finiteRequest) (*builtCommand, error) {
 			ids := catalogIDs("")
 			sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
 			payload, _ := json.Marshal(map[string]any{
-				"catalogVersion": "1", "agentVersion": agentVersion, "upstreamVersion": upstreamVersion(),
+				"catalogVersion": "1", "agentVersion": cliVersion, "upstreamVersion": upstreamVersion(),
 				"protocol": protocolVersion, "commands": ids,
 				"limits": map[string]any{"frameBytes": 4194304, "maxFrameBytes": 16777216, "minFrameBytes": 65536, "stdoutBytes": 16777216, "stderrBytes": 1048576, "maxSubscriptions": 64, "queueEvents": 256},
 			})

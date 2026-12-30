@@ -23,7 +23,7 @@ const (
 func intPointer(value int) *int { return &value }
 
 func newResult(command string) finiteResult {
-	return finiteResult{Command: command, UpstreamVersion: upstreamVersion(), AgentVersion: agentVersion}
+	return finiteResult{Command: command, UpstreamVersion: upstreamVersion(), AgentVersion: cliVersion}
 }
 
 func failureResult(command, code, message string, details any) finiteResult {

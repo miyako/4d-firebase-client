@@ -9,10 +9,9 @@ import (
 	"os"
 )
 
-const (
-	agentVersion = "0.1.0"
-	maxRequest   = 16 * 1024 * 1024
-)
+const cliVersion = "0.1.0"
+
+const maxRequest = 16 * 1024 * 1024
 
 func errorLine(code, message string) []byte {
 	payload, _ := json.Marshal(map[string]any{
@@ -25,7 +24,7 @@ func errorLine(code, message string) []byte {
 func main() {
 	args := os.Args[1:]
 	if len(args) >= 1 && args[0] == "--version" {
-		fmt.Printf("{\"protocol\":1,\"version\":\"%s\"}\n", agentVersion)
+		fmt.Printf("{\"protocol\":1,\"version\":\"%s\"}\n", cliVersion)
 		return
 	}
 	if len(args) == 3 && args[0] == "inspect" && args[1] == "--text" {

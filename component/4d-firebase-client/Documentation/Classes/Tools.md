@@ -27,3 +27,5 @@ If ($result.ok)
   // $result.value is the decoded JSON result
 End if
 ```
+
+The CLI protocol probe returns `{"protocol":1,"version":"0.1.0"}`.

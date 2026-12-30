@@ -78,7 +78,8 @@ class CLITests(unittest.TestCase):
         if sys_path not in sys.path:
             sys.path.insert(0, sys_path)
         from build_cli import smoke_test
-        smoke_test(self.executable, "0.1.0", ROOT / "tests/cli-contract.json")
+        version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
+        smoke_test(self.executable, version, ROOT / "tests/cli-contract.json")
 
     def test_finite_command_success_and_redaction(self):
         result = self.run_cli(["exec"], request("projects.list", options={"target": "macOS-universal", "project": "demo-project"}))

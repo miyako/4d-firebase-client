@@ -359,7 +359,7 @@ func (a *agent) handleHello(frame *incomingFrame) error {
 		return errors.New("profile folder could not be created")
 	}
 	a.ready = true
-	_ = a.writeFrame(&readyFrame{Protocol: protocolVersion, Epoch: a.epoch, Kind: "ready", Version: agentVersion, UpstreamVersion: upstreamVersion()})
+	_ = a.writeFrame(&readyFrame{Protocol: protocolVersion, Epoch: a.epoch, Kind: "ready", Version: cliVersion, UpstreamVersion: upstreamVersion()})
 	return nil
 }
 
@@ -748,7 +748,7 @@ func (a *agent) streamOnce(parent context.Context, shared *sharedConnection, tok
 	}
 	request.Header.Set("Accept", "text/event-stream")
 	request.Header.Set("Cache-Control", "no-cache")
-	request.Header.Set("User-Agent", "firebase-tools-4d/"+agentVersion)
+	request.Header.Set("User-Agent", "firebase-tools-4d/"+cliVersion)
 	if shared.auth.Kind == "serviceAccount" && token != "" {
 		request.Header.Set("Authorization", "Bearer "+token)
 	}
