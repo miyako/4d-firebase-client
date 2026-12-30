@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FirebaseTools finite result",
+  "type": "object",
+  "required": [
+    "ok",
+    "command",
+    "stdout",
+    "stderr",
+    "stdoutTruncated",
+    "stderrTruncated",
+    "durationMs",
+    "upstreamVersion",
+    "agentVersion"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "command": {
+      "type": "string"
+    },
+    "value": {},
+    "valueKind": {
+      "enum": [
+        "json",
+        "text"
+      ]
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "exitCode": {
+      "type": "integer"
+    },
+    "stdout": {
+      "type": "string"
+    },
+    "stderr": {
+      "type": "string"
+    },
+    "stdoutTruncated": {
+      "type": "boolean"
+    },
+    "stderrTruncated": {
+      "type": "boolean"
+    },
+    "stdoutRedacted": {
+      "type": "boolean"
+    },
+    "durationMs": {
+      "type": "integer"
+    },
+    "upstreamVersion": {
+      "type": "string"
+    },
+    "agentVersion": {
+      "type": "string"
+    }
+  }
+}

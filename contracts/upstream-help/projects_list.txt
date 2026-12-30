@@ -1,0 +1,6 @@
+Usage: firebase projects:list [options]
+
+list all Firebase projects you have access to
+
+Options:
+  -h, --help  display help for command

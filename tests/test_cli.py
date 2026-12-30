@@ -1,208 +1,216 @@
 import json
 import os
+import queue
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import textwrap
 import unittest
 
-
 ROOT = Path(__file__).resolve().parents[1]
-STARTERS = ROOT / "cli-starters"
-ERROR = (
-    b'{"protocol":1,"error":{"code":"invalid_arguments","message":'
-    b'"expected greet --name <non-empty UTF-8 name> or --version"}}\n'
-)
+PAD = " " * 512
 
 
-def json_line(value):
-    return (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+def request(command, args=None, options=None):
+    merged = {"target": "macOS-universal", "cwd": str(ROOT), "profile": str(ROOT)}
+    merged.update(options or {})
+    return json.dumps({"padding": PAD, "protocol": 1, "id": "test", "command": command,
+                       "args": args or {}, "options": merged},
+                      separators=(",", ":")) + "\n"
 
 
-class ContractTests:
+class CLITests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        selected = os.environ.get("TEST_CLI_LANGUAGE")
-        if selected not in (None, "none", "go", "rust", "cpp"):
-            raise RuntimeError("TEST_CLI_LANGUAGE must be none, go, rust, or cpp")
-        if selected == "none":
-            raise unittest.SkipTest("CLI toolchains disabled by TEST_CLI_LANGUAGE=none")
-        if selected is not None and selected != cls.language:
-            raise unittest.SkipTest("TEST_CLI_LANGUAGE selects " + selected)
+        cls.scratch = tempfile.TemporaryDirectory(prefix=".cli-test ")
+        cls.addClassCleanup(cls.scratch.cleanup)
+        root = Path(cls.scratch.name)
+        cls.executable = root / "firebase-agent"
+        env = os.environ.copy()
+        env.update(CGO_ENABLED="0", GOTOOLCHAIN="local", GOPROXY="off", GOSUMDB="off")
+        subprocess.run(["go", "build", "-tags", "testhooks", "-o", str(cls.executable), "."],
+                       cwd=ROOT / "cli", env=env, check=True)
+        cls.fake = root / "fake-firebase"
+        cls.fake.write_text(textwrap.dedent("""\
+            #!/usr/bin/env python3
+            import json, os, sys, time
+            args = sys.argv[1:]
+            if args[:1] == ["--version"]:
+                print("16.0.1"); raise SystemExit(0)
+            if args[:1] == ["functions:log"]:
+                time.sleep(2)
+            if args[:1] == ["functions:list"]:
+                print(json.dumps({"status": "error", "error": "not authorized"}))
+                raise SystemExit(1)
+            if args[:1] == ["projects:list"]:
+                print(json.dumps({"status": "success", "result": [{"projectId": "demo-project", "displayName": "Demo"}]}))
+            elif args[:1] == ["database:set"]:
+                print(json.dumps({"status": "success", "result": {"done": True, "path": args[1]}}))
+            else:
+                print(json.dumps({"status": "success", "result": {"command": args[0] if args else ""}}))
+            print("Authorization: Bearer secret-token-value", file=sys.stderr)
+            """))
+        cls.fake.chmod(0o755)
+        shutil.copy2(cls.executable, root / "firebase-agent-sidecar")
+        shutil.copy2(cls.fake, root / "firebase")
 
-        config_path = ROOT / "template.json"
-        config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
-        initialized = config.get("initialized", False) or (ROOT / "cli").is_dir()
-        if initialized:
-            configured = config.get("language")
-            if configured not in ("go", "rust", "cpp"):
-                raise RuntimeError("initialized template.json must configure a CLI language")
-            if configured != cls.language:
-                if selected is not None:
-                    raise RuntimeError(
-                        "TEST_CLI_LANGUAGE selects " + selected
-                        + " but template.json configures " + configured
-                    )
-                raise unittest.SkipTest("initialized template selects " + configured)
-            original = ROOT / "cli"
-            executable_name = config["cli"]
-        else:
-            original = STARTERS / cls.language
-            executable_name = "component-cli"
-        if not original.is_dir():
-            raise RuntimeError("missing CLI source directory: " + str(original))
-
-        def unavailable(message):
-            if selected is not None:
-                raise RuntimeError("selected " + cls.language + " toolchain unavailable: " + message)
-            raise unittest.SkipTest("unavailable toolchain: " + message)
-
-        missing = [tool for tool in cls.tools if shutil.which(tool) is None]
-        if missing:
-            unavailable(", ".join(missing))
-        compiler = None
-        if cls.language == "cpp" and os.name != "nt":
-            compiler = next(
-                (shutil.which(tool) for tool in ("c++", "g++", "clang++") if shutil.which(tool)),
-                None,
-            )
-            if compiler is None:
-                unavailable("C++17 compiler")
-        scratch = tempfile.TemporaryDirectory(prefix=".cli-test path ", dir=Path(__file__).parent)
-        cls.addClassCleanup(scratch.cleanup)
-        root = Path(scratch.name)
-        source = root / "source"
-        shutil.copytree(original, source)
+    def run_cli(self, arguments, stdin="", **env):
         environment = os.environ.copy()
-        executable_name += ".exe" if os.name == "nt" else ""
-        execution_directory = root / "executables with spaces"
-        execution_directory.mkdir()
-        cls.executable = execution_directory / executable_name
-        if cls.language == "go":
-            environment.pop("GOOS", None)
-            environment.pop("GOARCH", None)
-            environment["CGO_ENABLED"] = "0"
-            environment.update(
-                GOCACHE=str(root / "go-cache"),
-                GOPATH=str(root / "go-path"),
-                GOTOOLCHAIN="local",
-                GOPROXY="off",
-                GOSUMDB="off",
-            )
-            commands = [["go", "build", "-o", str(cls.executable), "."]]
-        elif cls.language == "rust":
-            environment.pop("CARGO_BUILD_TARGET", None)
-            environment["CARGO_TARGET_DIR"] = str(root / "target")
-            built_executable = root / "target" / "release" / executable_name
-            commands = [["cargo", "build", "--release", "--locked"]]
-        else:
-            build = root / "build"
-            built_executable = build / executable_name
-            commands = [
-                ["cmake", "-S", str(source), "-B", str(build),
-                 "-DCMAKE_BUILD_TYPE=Release",
-                 *([] if os.name == "nt" else ["-DCMAKE_CXX_COMPILER=" + compiler]),
-                 *(["-A", "x64"] if os.name == "nt" else [])],
-                ["cmake", "--build", str(build), "--config", "Release"],
-            ]
-        for command in commands:
-            # A cold release build can take several minutes on hosted runners.
-            result = subprocess.run(
-                command, cwd=source, env=environment, capture_output=True, timeout=900
-            )
-            if result.returncode:
-                raise RuntimeError(
-                    "build failed: " + repr(command) + "\n"
-                    + result.stdout.decode("utf-8", errors="replace")
-                    + result.stderr.decode("utf-8", errors="replace")
-                )
-        if cls.language == "cpp" and not built_executable.exists():
-            built_executable = build / "Release" / executable_name
-        if cls.language != "go":
-            shutil.copy2(built_executable, cls.executable)
+        environment["FIREBASE_AGENT_TEST_UPSTREAM"] = str(self.fake)
+        environment["FIREBASE_AGENT_TEST_SKIP_HASH"] = "1"
+        environment.update(env)
+        return subprocess.run([str(self.executable), *arguments], input=stdin.encode(),
+                              capture_output=True, env=environment, timeout=30)
 
-    def assert_result(self, arguments, status, stdout, stderr):
-        result = subprocess.run(
-            [os.fspath(self.executable), *arguments], capture_output=True, timeout=10
-        )
-        self.assertEqual(result.returncode, status)
-        self.assertEqual(result.stdout, stdout)
-        self.assertEqual(result.stderr, stderr)
+    def test_version_and_inspect(self):
+        result = self.run_cli(["--version"])
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(json.loads(result.stdout), {"protocol": 1, "version": "0.1.0"})
+        result = self.run_cli(["inspect", "--text", "世界"])
+        self.assertEqual(json.loads(result.stdout), {"protocol": 1, "text": "世界"})
 
-    def test_version(self):
-        self.assert_result(["--version"], 0, b'{"protocol":1,"version":"0.1.0"}\n', b"")
+    def test_contract_vectors(self):
+        sys_path = str(ROOT / "scripts")
+        import sys
+        if sys_path not in sys.path:
+            sys.path.insert(0, sys_path)
+        from build_cli import smoke_test
+        smoke_test(self.executable, "0.1.0", ROOT / "tests/cli-contract.json")
 
-    def test_name(self):
-        self.assertIn(" ", str(self.executable))
-        name = '😀 "quoted" \\backslash; \'$()\''
-        self.assert_result(
-            ["greet", "--name", name], 0,
-            json_line({"protocol": 1, "message": "Hello, " + name + "!"}), b"",
-        )
+    def test_finite_command_success_and_redaction(self):
+        result = self.run_cli(["exec"], request("projects.list", options={"target": "macOS-universal", "project": "demo-project"}))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertTrue(payload["ok"])
+        self.assertNotIn("secret-token-value", payload["stderr"])
 
-    def test_names(self):
-        names = [
-            "World", "two words", " ", " leading and trailing ",
-            "世界 café 😀", 'a"b\\c', "line\nbreak", "\t\r\b\f",
-            "".join(chr(value) for value in range(1, 32)),
-            "<>&/\u2028\u2029", "\u007f\u0080\u07ff\u0800\uffff\U0010ffff",
-            "--version", "$(echo not-executed); `echo nope`",
-        ]
-        for name in names:
-            with self.subTest(name=name):
-                self.assert_result(
-                    ["greet", "--name", name], 0,
-                    json_line({"protocol": 1, "message": "Hello, " + name + "!"}), b"",
-                )
+    def test_upstream_error_and_argument_validation(self):
+        result = self.run_cli(["exec"], request("projects.list"))
+        self.assertTrue(json.loads(result.stdout)["ok"])
+        payload = json.loads(self.run_cli(["exec"], request("not.a.command")).stdout)
+        self.assertFalse(payload["ok"])
+        self.assertEqual(payload["error"]["code"], "invalid_arguments")
+        payload = json.loads(self.run_cli(["exec"], request("database.set", {"path": "/"} , {"target": "macOS-universal", "project": "x"})).stdout)
+        self.assertFalse(payload["ok"])
+        self.assertEqual(payload["error"]["code"], "invalid_arguments")
+        malformed = self.run_cli(["exec"], "not-json")
+        self.assertEqual(malformed.returncode, 2)
+        self.assertIn("invalid_arguments", malformed.stderr.decode())
 
-    def test_invalid_arguments(self):
-        cases = [
-            [], [""], ["unknown"], ["greet"], ["greet", "--name"],
-            ["greet", "--name", ""], ["greet", "World"],
-            ["greet", "--name=World"], ["greet", "--unknown", "World"],
-            ["greet", "--name", "World", "--name", "Again"],
-            ["greet", "--name", "World", "extra"],
-            ["--name", "World", "greet"], ["greet", "--version"],
-            ["--version", "extra"], ["--version", "--version"],
-            ["greet", "--name", "World", "--version"],
-            ["GREET", "--name", "World"], ["greet", "--Name", "World"],
-        ]
-        for arguments in cases:
-            with self.subTest(arguments=arguments):
-                self.assert_result(arguments, 2, b"", ERROR)
+    def test_timeout_and_upstream_error(self):
+        payload = json.loads(self.run_cli(["exec"], request("functions.log", {"only": ["slow"]}, {"timeoutMs": 1000, "project": "demo-project"})).stdout)
+        self.assertFalse(payload["ok"])
+        self.assertEqual(payload["error"]["code"], "timeout")
+        payload = json.loads(self.run_cli(["exec"], request("functions.list", options={"project": "demo-project"})).stdout)
+        self.assertFalse(payload["ok"])
+        self.assertEqual(payload["error"]["code"], "auth_failed")
 
-    @unittest.skipUnless(os.name == "posix", "raw byte arguments require POSIX")
-    def test_malformed_utf8(self):
-        malformed = [
-            b"\x80", b"\xff", b"\xc0\xaf", b"\xc1\xbf", b"\xc2",
-            b"\xe2\x82", b"\xe2(\xa1", b"\xe0\x80\x80", b"\xed\xa0\x80",
-            b"\xf0\x80\x80\x80", b"\xf4\x90\x80\x80", b"\xf5\x80\x80\x80",
-            b"\xf8\x88\x80\x80\x80", b"valid\xfe",
-        ]
-        for value in malformed:
-            for arguments in (
-                [b"greet", b"--name", value],
-                [value, b"--name", b"World"],
-                [b"greet", value, b"World"],
-                [b"--version", value],
-            ):
-                with self.subTest(arguments=arguments):
-                    self.assert_result(arguments, 2, b"", ERROR)
+    def test_realtime_serve_materializes_and_stops(self):
+        connected = threading.Event()
+        release = threading.Event()
 
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
 
-class GoCLI(ContractTests, unittest.TestCase):
-    language = "go"
-    tools = ("go",)
+            def do_GET(self):
+                self.server.seen_paths.append(self.path)
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                self.wfile.write(b": connected\n\n")
+                self.wfile.write(b'event: put\ndata: {"path":"/","data":{"ready":true}}\n\n')
+                self.wfile.flush()
+                connected.set()
+                release.wait(10)
 
+        shutil.copy2(self.fake, self.executable.parent / ("firebase.exe" if os.name == "nt" else "firebase"))
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        server.seen_paths = []
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        process = subprocess.Popen(
+            [str(self.executable), "serve"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, env={**os.environ, "FIREBASE_AGENT_TEST_UPSTREAM": str(self.fake),
+                                        "FIREBASE_AGENT_TEST_SKIP_HASH": "1"})
+        frames = queue.Queue()
 
-class RustCLI(ContractTests, unittest.TestCase):
-    language = "rust"
-    tools = ("cargo", "rustc")
+        def read_stdout():
+            for line in process.stdout:
+                try:
+                    frames.put(json.loads(line))
+                except json.JSONDecodeError:
+                    frames.put({"_malformed": line.decode("utf-8", "replace")})
 
+        reader = threading.Thread(target=read_stdout, daemon=True)
+        reader.start()
+        try:
+            def send(seq, kind, **fields):
+                frame = {"padding": PAD, "protocol": 1, "seq": seq, "kind": kind}
+                frame.update(fields)
+                process.stdin.write((json.dumps(frame) + "\n").encode())
+                process.stdin.flush()
 
-class CppCLI(ContractTests, unittest.TestCase):
-    language = "cpp"
-    tools = ("cmake",)
+            def next_matching(predicate, timeout=10):
+                import time
+                deadline = time.monotonic() + timeout
+                seen = []
+                while time.monotonic() < deadline:
+                    try:
+                        frame = frames.get(timeout=max(0.05, deadline - time.monotonic()))
+                    except queue.Empty:
+                        break
+                    seen.append(frame)
+                    if predicate(frame):
+                        return frame, seen
+                self.fail(f"no matching realtime frame in {seen!r}")
+
+            send(1, "hello", profile=str(Path(self.scratch.name)), maxFrameBytes=1 << 20,
+                 debug=False)
+            ready, _ = next_matching(lambda frame: frame.get("kind") == "ready")
+            self.assertEqual(ready["protocol"], 1)
+            send(2, "subscribe", subscription="rooms",
+                 databaseURL=f"http://127.0.0.1:{server.server_port}", path="/rooms",
+                 auth={"kind": "none"}, materialize=True, allowEmulator=True,
+                 reconnect={"maxAttempts": 0, "baseDelayMs": 100, "maxDelayMs": 1000})
+            event, event_frames = next_matching(
+                lambda frame: frame.get("kind") == "event" and frame.get("event") == "put")
+            self.assertTrue(event["resync"])
+            self.assertEqual(event["path"], "/")
+            self.assertEqual(event["value"], {"ready": True})
+            self.assertTrue(connected.is_set())
+            self.assertIn("/rooms.json", server.seen_paths)
+            self.assertTrue(any(frame.get("state") == "running" for frame in event_frames))
+            send(3, "stop")
+            process.stdin.close()
+            self.assertEqual(process.wait(timeout=10), 0)
+        finally:
+            release.set()
+            server.shutdown()
+            server.server_close()
+            if process.poll() is None:
+                process.kill()
+                process.wait(timeout=5)
+            if process.stdout is not None:
+                process.stdout.close()
+            if process.stderr is not None:
+                process.stderr.close()
+
+    def test_sidecar_hash_mismatch_is_real_failure(self):
+        # No test hook: the sidecar copy verifies the pinned hash and must reject the fake binary.
+        environment = os.environ.copy()
+        environment.pop("FIREBASE_AGENT_TEST_UPSTREAM", None)
+        environment.pop("FIREBASE_AGENT_TEST_SKIP_HASH", None)
+        result = subprocess.run([str(self.executable.parent / "firebase-agent-sidecar"), "exec"],
+                                input=request("projects.list").encode(), capture_output=True,
+                                env=environment, timeout=30)
+        payload = json.loads(result.stdout)
+        self.assertFalse(payload["ok"])
+        self.assertEqual(payload["error"]["code"], "asset_mismatch")
 
 
 if __name__ == "__main__":

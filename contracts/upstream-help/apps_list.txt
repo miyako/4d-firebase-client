@@ -1,0 +1,6 @@
+Usage: firebase apps:list [options] [platform]
+
+list the registered apps of a Firebase project. Optionally filter apps by [platform]: IOS, ANDROID or WEB (case insensitive)
+
+Options:
+  -h, --help  display help for command

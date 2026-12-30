@@ -1,0 +1,6 @@
+Usage: firebase ext:list [options]
+
+(deprecated) list all the extensions that are installed in your Firebase project
+
+Options:
+  -h, --help  display help for command

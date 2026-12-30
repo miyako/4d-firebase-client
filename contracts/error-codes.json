@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "codes": [
+    {
+      "code": "invalid_arguments",
+      "meaning": "Host options, args or frame failed validation",
+      "remediation": "Fix input"
+    },
+    {
+      "code": "unsupported_target",
+      "meaning": "Target invalid or mismatched with platform",
+      "remediation": "Fix input"
+    },
+    {
+      "code": "missing_executable",
+      "meaning": "Agent or upstream file absent",
+      "remediation": "Reinstall component"
+    },
+    {
+      "code": "asset_mismatch",
+      "meaning": "Hash or version differs from lock",
+      "remediation": "Reinstall, investigate"
+    },
+    {
+      "code": "launch_failed",
+      "meaning": "Spawn failed",
+      "remediation": "Investigate host"
+    },
+    {
+      "code": "agent_failed",
+      "meaning": "Internal agent failure",
+      "remediation": "Report with stderr"
+    },
+    {
+      "code": "timeout",
+      "meaning": "Deadline exceeded, process tree killed",
+      "remediation": "Writes: commit unknown"
+    },
+    {
+      "code": "nonzero_exit",
+      "meaning": "Upstream failed without envelope",
+      "remediation": "Inspect stderr"
+    },
+    {
+      "code": "malformed_protocol",
+      "meaning": "Upstream or agent output unparseable",
+      "remediation": "Report"
+    },
+    {
+      "code": "prompt_required",
+      "meaning": "Upstream needed interaction",
+      "remediation": "Fix configuration"
+    },
+    {
+      "code": "output_too_large",
+      "meaning": "Cap exceeded",
+      "remediation": "Narrow query or use outputFile"
+    },
+    {
+      "code": "firebase_error",
+      "meaning": "Upstream reported an error",
+      "remediation": "Inspect message"
+    },
+    {
+      "code": "auth_failed",
+      "meaning": "Credentials missing, invalid or expired",
+      "remediation": "Fix credentials"
+    },
+    {
+      "code": "permission_denied",
+      "meaning": "Authenticated but not allowed",
+      "remediation": "Fix IAM or rules"
+    },
+    {
+      "code": "network_error",
+      "meaning": "Transport failure, realtime plane",
+      "remediation": "Automatic reconnect"
+    },
+    {
+      "code": "queue_overflow",
+      "meaning": "Event queue bound exceeded",
+      "remediation": "Resync follows"
+    },
+    {
+      "code": "frame_too_large",
+      "meaning": "Realtime frame bound exceeded",
+      "remediation": "Narrow subscription path"
+    },
+    {
+      "code": "cancelled",
+      "meaning": "Stopped by host",
+      "remediation": "None"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "catalogVersion": "1",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "commands": [
+        "tools.version",
+        "tools.verify",
+        "projects.list",
+        "apps.list",
+        "apps.sdkconfig",
+        "database.get",
+        "database.set",
+        "database.push",
+        "database.update",
+        "database.remove",
+        "database.instances.list",
+        "database.settings.get",
+        "database.settings.set"
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "commands": [
+        "functions.list",
+        "functions.log",
+        "firestore.indexes",
+        "remoteconfig.get",
+        "remoteconfig.versions.list",
+        "extensions.list",
+        "extensions.info",
+        "auth.export"
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "commands": [
+        "remoteconfig.rollback"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Usage: firebase database:instances:list [options]
+
+list realtime database instances, optionally filtered by a specified location
+
+Options:
+  -l, --location <location>  (optional) location for the database instance,
+                             defaults to all regions
+  -h, --help                 display help for command

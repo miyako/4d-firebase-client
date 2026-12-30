@@ -1,0 +1,12 @@
+Usage: firebase database:update [options] <path> [infile]
+
+update some of the keys for the defined path in your Realtime Database
+
+Options:
+  -d, --data <data>      specify escaped JSON directly
+  -f, --force            pass this option to bypass confirmation prompt
+  --instance <instance>  use the database <instance>.firebaseio.com (if
+                         omitted, use default database instance)
+  --disable-triggers     suppress any Cloud functions triggered by this
+                         operation
+  -h, --help             display help for command

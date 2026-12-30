@@ -1,0 +1,8 @@
+Usage: firebase remoteconfig:versions:list [options]
+
+get a list of Remote Config template versions that have been published for a Firebase project
+
+Options:
+  --limit <maxResults>  limit the number of versions being returned. Pass '0'
+                        to fetch all versions
+  -h, --help            display help for command

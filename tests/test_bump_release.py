@@ -11,6 +11,8 @@ import uuid
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if json.loads((ROOT / "template.json").read_text()).get("initialized"):
+    raise unittest.SkipTest("template-maintainer fixture tests do not apply to an initialized destination")
 sys.path.insert(0, str(ROOT / "scripts"))
 import bump_release
 import initialize

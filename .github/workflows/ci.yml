@@ -85,6 +85,14 @@ jobs:
         run: rustup default 1.99.1
       - name: Selected CLI contract tests
         run: python -m unittest discover -s tests -p test_cli.py -v
+      - name: Vet and race-test the Go agent
+        if: matrix.language == 'go'
+        working-directory: cli
+        env:
+          CGO_ENABLED: '1'
+        run: |
+          go vet ./...
+          go test -race ./...
       - name: Native build and protocol smoke tests
         run: python scripts/build_cli.py --target "$CLI_TARGET" --language "$CLI_LANGUAGE"
         shell: bash

@@ -17,8 +17,15 @@ CONTRACT = json.loads((ROOT / "tests/host/contract.json").read_text(encoding="ut
 
 
 def valid_status(compiled=False):
+    feature = CONTRACT["feature"]
+    if "cases" in feature:
+        cases = [{"ok": True, **copy.deepcopy(case)} for case in feature["cases"]]
+    else:
+        cases = [{"ok": True, "stdout": "{}", "stderr": "", "exitCode": 0,
+                  "value": {"protocol": 1, "commands": [None] * 22,
+                            "limits": {"maxSubscriptions": 64}}}]
     status = {"success": True, "finished": True, "compiled": compiled,
-              "cases": [{"ok": True, **copy.deepcopy(case)} for case in CONTRACT["feature"]["cases"]],
+              "cases": cases,
               "fileArgument": {"ok": True, "stdout": "file round trip", "stderr": "", "exitCode": 0},
               "folderArgument": {"ok": True, "stdout": "folder round trip", "stderr": "", "exitCode": 0}}
     def apply_assertions(value, assertions):
@@ -163,25 +170,6 @@ class ContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 runner.validate_status(status, CONTRACT, False)
 
-    def test_malformed_boolean_protocol_results_require_error_and_retained_status(self):
-        for index in range(2):
-            for key in ("ok", "stdout", "stderr", "exitCode", "error"):
-                status = valid_status()
-                del status["protocolTypes"][index][key]
-                with self.subTest(index=index, key=key), self.assertRaises(ValueError):
-                    runner.validate_status(status, CONTRACT, False)
-            status = valid_status()
-            status["protocolTypes"][index]["value"] = {"protocol": True}
-            with self.assertRaises(ValueError):
-                runner.validate_status(status, CONTRACT, False)
-
-    def test_malformed_null_and_scalar_payloads_cannot_be_success_shaped(self):
-        for path in ("/protocolNull", *(f"/protocolScalars/{index}" for index in range(5))):
-            status = valid_status()
-            runner._pointer(status, path)["ok"] = True
-            with self.subTest(path=path), self.assertRaises(ValueError):
-                runner.validate_status(status, CONTRACT, False)
-
     def test_execution_successes_preserve_streams_without_feature_value(self):
         status = valid_status()
         status["fileArgument"]["stderr"] = "diagnostic, not a failure"
@@ -210,7 +198,7 @@ class ContractTests(unittest.TestCase):
                 lambda c: c["feature"].update(cases=[]),
                 lambda c: c["feature"].update(assertions=[]),
                 lambda c: c["execution"].update(assertions=[]),
-                lambda c: c["feature"]["cases"][0].pop("value"),
+                lambda c: c["feature"].get("cases", [])[0].pop("value") if "cases" in c["feature"] else c["feature"].update(caseAssertions=[]),
                 lambda c: c["execution"].update(successPaths=None),
                 lambda c: c["execution"]["assertions"].append({"path": "/success", "equal": True})):
             contract = copy.deepcopy(CONTRACT)

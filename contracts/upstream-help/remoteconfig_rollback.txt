@@ -1,0 +1,10 @@
+Usage: firebase remoteconfig:rollback [options]
+
+roll back a project's published Remote Config template to the one specified by the provided version number
+
+Options:
+  -v, --version-number <versionNumber>  rollback to the specified version of
+                                        the template
+  -f, --force                           automatically accept all interactive
+                                        prompts
+  -h, --help                            display help for command

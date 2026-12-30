@@ -1,0 +1,11 @@
+Usage: firebase database:push [options] <path> [infile]
+
+add a new JSON object to a list of data in your Firebase
+
+Options:
+  -d, --data <data>      specify escaped JSON directly
+  --instance <instance>  use the database <instance>.firebaseio.com (if
+                         omitted, use default database instance)
+  --disable-triggers     suppress any Cloud functions triggered by this
+                         operation
+  -h, --help             display help for command

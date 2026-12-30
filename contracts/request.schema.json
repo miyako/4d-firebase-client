@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FirebaseTools finite request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "padding",
+    "protocol",
+    "id",
+    "command",
+    "args",
+    "options"
+  ],
+  "properties": {
+    "padding": {
+      "type": "string",
+      "minLength": 512,
+      "maxLength": 512
+    },
+    "protocol": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "command": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "args": {
+      "type": "object"
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "enum": [
+            "macOS-universal",
+            "Windows-x64"
+          ]
+        },
+        "project": {
+          "type": "string"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "credentialsFile": {
+          "type": "string"
+        },
+        "account": {
+          "type": "string"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 600000
+        },
+        "proxy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "https": {
+              "type": "string"
+            },
+            "http": {
+              "type": "string"
+            },
+            "noProxy": {
+              "type": "string"
+            }
+          }
+        },
+        "debug": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

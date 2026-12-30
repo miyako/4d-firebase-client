@@ -1,0 +1,7 @@
+Usage: firebase ext:info [options] <extensionName>
+
+(deprecated) display information about an extension by name (extensionName@x.y.z for a specific version)
+
+Options:
+  --markdown  output info in Markdown suitable for constructing a README file
+  -h, --help  display help for command

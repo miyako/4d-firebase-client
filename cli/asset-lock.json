@@ -1,0 +1,31 @@
+{
+  "upstream": "firebase/firebase-tools",
+  "version": "v16.0.1",
+  "commit": "357e22ea48ad321014bb86bc19b835c6e549ca36",
+  "assets": {
+    "macos": {
+      "name": "firebase-tools-macos",
+      "url": "https://github.com/firebase/firebase-tools/releases/download/v16.0.1/firebase-tools-macos",
+      "sha256": "f17fa897383f5cb351eb5e8821f4815a2816a20d73b74a7c1ff1e5228ebc5522",
+      "bytes": 307102262,
+      "architectures": [
+        "x86_64"
+      ],
+      "signature": "upstream release asset; verify on native platforms with codesign/spctl",
+      "executionNote": "Pinned upstream asset is x86_64-only; Apple Silicon requires Rosetta 2. Gate G1 universal upstream was not met."
+    },
+    "windows": {
+      "name": "firebase-tools-win.exe",
+      "url": "https://github.com/firebase/firebase-tools/releases/download/v16.0.1/firebase-tools-win.exe",
+      "sha256": "ab9fab7b12d47871ca2575f477620f738c37ae088931b3be7ce67f9f302027cb",
+      "bytes": 330274840,
+      "architectures": [
+        "x64"
+      ],
+      "signature": "upstream release asset; verify Authenticode on Windows"
+    }
+  },
+  "licenses": [
+    "Resources/licenses/firebase-tools/LICENSE"
+  ]
+}

@@ -1,0 +1,10 @@
+Usage: firebase firestore:indexes [options]
+
+list indexes in a Cloud Firestore database
+
+Options:
+  --pretty                 pretty print the indexes. When not specified the
+                           indexes are printed in the JSON specification format
+  --database <databaseId>  database ID of the firestore database from which to
+                           list indexes. (default) if none provided
+  -h, --help               display help for command

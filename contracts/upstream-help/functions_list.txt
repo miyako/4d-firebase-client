@@ -1,0 +1,6 @@
+Usage: firebase functions:list [options]
+
+list all deployed functions in your Firebase project
+
+Options:
+  -h, --help  display help for command

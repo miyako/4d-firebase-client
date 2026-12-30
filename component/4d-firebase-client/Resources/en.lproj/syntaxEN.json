@@ -1,0 +1,1475 @@
+{
+	"_method_": {},
+	"cs.FirebaseTools": {
+		"RemoteConfig": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Apps": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Projects": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_CLI": {
+			"new()": {
+				"Syntax": "**.new**( *executableName* : Text; *target* : Text )",
+				"Params": [
+					[
+						"executableName",
+						"Text",
+						"->"
+					],
+					[
+						"target",
+						"Text",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Subscription": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.FirebaseTools.RealtimeClient; *id* : Text; *options* : Object )",
+				"Params": [
+					[
+						"client",
+						"cs.FirebaseTools.RealtimeClient",
+						"->"
+					],
+					[
+						"id",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Auth": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Firestore": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Functions": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_RealtimeHost": {
+			"new()": {
+				"Syntax": "**.new**( *client* : Object )",
+				"Params": [
+					[
+						"client",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_Agent": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.FirebaseTools.RealtimeClient )",
+				"Params": [
+					[
+						"client",
+						"cs.FirebaseTools.RealtimeClient",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Extensions": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_Validate": {
+			"new()": {
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": ""
+			}
+		},
+		"Tools": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Database": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"RealtimeClient": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_Context": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *options* : Object )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"options",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		}
+	},
+	"RemoteConfig": {
+		"rollback()": {
+			"Syntax": "**.rollback**( *version* : Integer; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"version",
+					"Integer",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"versionsList()": {
+			"Syntax": "**.versionsList**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get()": {
+			"Syntax": "**.get**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"Apps": {
+		"sdkConfig()": {
+			"Syntax": "**.sdkConfig**( *platform* : Text; *appId* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"platform",
+					"Text",
+					"->"
+				],
+				[
+					"appId",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"list()": {
+			"Syntax": "**.list**( *platform* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"platform",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"Projects": {
+		"list()": {
+			"Syntax": "**.list**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"_CLI": {
+		"file()": {
+			"Syntax": "**.file**()->file : 4D.File",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"request()": {
+			"Syntax": "**.request**( *request* : Object; *stdin* : Variant; *timeoutSeconds* : Variant )->result : Object",
+			"Params": [
+				[
+					"request",
+					"Object",
+					"->"
+				],
+				[
+					"stdin",
+					"Variant",
+					"->"
+				],
+				[
+					"timeoutSeconds",
+					"Variant",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get compiled()": {
+			"Syntax": "**.get compiled**()->compiled : Boolean",
+			"Params": [
+				[
+					"compiled",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"execute()": {
+			"Syntax": "**.execute**( *arguments* : Collection; *stdin* : Variant; *timeoutSeconds* : Variant )->result : Object",
+			"Params": [
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"stdin",
+					"Variant",
+					"->"
+				],
+				[
+					"timeoutSeconds",
+					"Variant",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"verify()": {
+			"Syntax": "**.verify**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"targetError()": {
+			"Syntax": "**.targetError**()->error : Object",
+			"Params": [
+				[
+					"error",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"target": {
+			"Syntax": "target : Text"
+		},
+		"executableName": {
+			"Syntax": "executableName : Text"
+		}
+	},
+	"Subscription": {
+		"close()": {
+			"Syntax": "**.close**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"get status()": {
+			"Syntax": "**.get status**()->result : Text",
+			"Params": [
+				[
+					"result",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get id()": {
+			"Syntax": "**.get id**()->result : Text",
+			"Params": [
+				[
+					"result",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"client": {
+			"Syntax": "client : cs.FirebaseTools.RealtimeClient"
+		}
+	},
+	"Auth": {
+		"export()": {
+			"Syntax": "**.export**( *outputFile* : 4D.File; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"outputFile",
+					"4D.File",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"Firestore": {
+		"indexes()": {
+			"Syntax": "**.indexes**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"Functions": {
+		"log()": {
+			"Syntax": "**.log**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"list()": {
+			"Syntax": "**.list**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"_RealtimeHost": {
+		"onTerminate()": {
+			"Syntax": "**.onTerminate**( *worker* : Object )",
+			"Params": [
+				[
+					"worker",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onError()": {
+			"Syntax": "**.onError**( *worker* : Object; *info* : Object )",
+			"Params": [
+				[
+					"worker",
+					"Object",
+					"->"
+				],
+				[
+					"info",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onDataError()": {
+			"Syntax": "**.onDataError**( *worker* : Object; *info* : Object )",
+			"Params": [
+				[
+					"worker",
+					"Object",
+					"->"
+				],
+				[
+					"info",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onData()": {
+			"Syntax": "**.onData**( *worker* : Object; *info* : Object )",
+			"Params": [
+				[
+					"worker",
+					"Object",
+					"->"
+				],
+				[
+					"info",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"buffer": {
+			"Syntax": "buffer : Text"
+		},
+		"encoding": {
+			"Syntax": "encoding : Text"
+		},
+		"client": {
+			"Syntax": "client : Object"
+		},
+		"timeout": {
+			"Syntax": "timeout : Integer"
+		},
+		"hideWindow": {
+			"Syntax": "hideWindow : Boolean"
+		},
+		"dataType": {
+			"Syntax": "dataType : Text"
+		}
+	},
+	"_Process": {
+		"execute()": {
+			"Syntax": "**.execute**( *file* : 4D.File; *arguments* : Collection; *stdin* : Variant; *idleSeconds* : Variant )->result : Object",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"stdin",
+					"Variant",
+					"->"
+				],
+				[
+					"idleSeconds",
+					"Variant",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"quote()": {
+			"Syntax": "**.quote**( *argument* : Text )->quoted : Text",
+			"Params": [
+				[
+					"argument",
+					"Text",
+					"->"
+				],
+				[
+					"quoted",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		}
+	},
+	"_Agent": {
+		"stop()": {
+			"Syntax": "**.stop**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"terminate()": {
+			"Syntax": "**.terminate**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"get failed()": {
+			"Syntax": "**.get failed**()->failed : Boolean",
+			"Params": [
+				[
+					"failed",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get ready()": {
+			"Syntax": "**.get ready**()->ready : Boolean",
+			"Params": [
+				[
+					"ready",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get processID()": {
+			"Syntax": "**.get processID**()->id : Integer",
+			"Params": [
+				[
+					"id",
+					"Integer",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"state": {
+			"Syntax": "state : Text"
+		},
+		"client": {
+			"Syntax": "client : cs.FirebaseTools.RealtimeClient"
+		}
+	},
+	"Extensions": {
+		"info()": {
+			"Syntax": "**.info**( *name* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"name",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"list()": {
+			"Syntax": "**.list**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"_Validate": {
+		"appId()": {
+			"Syntax": "**.appId**( *appId* : Text; *platform* : Text )->error : Object",
+			"Params": [
+				[
+					"appId",
+					"Text",
+					"->"
+				],
+				[
+					"platform",
+					"Text",
+					"->"
+				],
+				[
+					"error",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"account()": {
+			"Syntax": "**.account**( *value* : Text )->error : Object",
+			"Params": [
+				[
+					"value",
+					"Text",
+					"->"
+				],
+				[
+					"error",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"platform()": {
+			"Syntax": "**.platform**( *value* : Text )->error : Object",
+			"Params": [
+				[
+					"value",
+					"Text",
+					"->"
+				],
+				[
+					"error",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"path()": {
+			"Syntax": "**.path**( *value* : Text; *settings* : Boolean )->error : Object",
+			"Params": [
+				[
+					"value",
+					"Text",
+					"->"
+				],
+				[
+					"settings",
+					"Boolean",
+					"->"
+				],
+				[
+					"error",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"project()": {
+			"Syntax": "**.project**( *value* : Text )->error : Object",
+			"Params": [
+				[
+					"value",
+					"Text",
+					"->"
+				],
+				[
+					"error",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		}
+	},
+	"Tools": {
+		"version()": {
+			"Syntax": "**.version**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get remoteConfig()": {
+			"Syntax": "**.get remoteConfig**()->value : Object",
+			"Params": [
+				[
+					"value",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"verify()": {
+			"Syntax": "**.verify**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get auth()": {
+			"Syntax": "**.get auth**()->value : Object",
+			"Params": [
+				[
+					"value",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get apps()": {
+			"Syntax": "**.get apps**()->value : Object",
+			"Params": [
+				[
+					"value",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get functions()": {
+			"Syntax": "**.get functions**()->value : Object",
+			"Params": [
+				[
+					"value",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get firestore()": {
+			"Syntax": "**.get firestore**()->value : Object",
+			"Params": [
+				[
+					"value",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"capabilities()": {
+			"Syntax": "**.capabilities**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get extensions()": {
+			"Syntax": "**.get extensions**()->value : Object",
+			"Params": [
+				[
+					"value",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get database()": {
+			"Syntax": "**.get database**()->value : Object",
+			"Params": [
+				[
+					"value",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get projects()": {
+			"Syntax": "**.get projects**()->value : Object",
+			"Params": [
+				[
+					"value",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"options": {
+			"Syntax": "options : Object"
+		},
+		"target": {
+			"Syntax": "target : Text"
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"Database": {
+		"settingsSet()": {
+			"Syntax": "**.settingsSet**( *path* : Text; *value* : Variant; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"path",
+					"Text",
+					"->"
+				],
+				[
+					"value",
+					"Variant",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"settingsGet()": {
+			"Syntax": "**.settingsGet**( *path* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"path",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"update()": {
+			"Syntax": "**.update**( *path* : Text; *value* : Object; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"path",
+					"Text",
+					"->"
+				],
+				[
+					"value",
+					"Object",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"remove()": {
+			"Syntax": "**.remove**( *path* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"path",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"push()": {
+			"Syntax": "**.push**( *path* : Text; *value* : Variant; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"path",
+					"Text",
+					"->"
+				],
+				[
+					"value",
+					"Variant",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"instancesList()": {
+			"Syntax": "**.instancesList**( *options* : Object )->result : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"set()": {
+			"Syntax": "**.set**( *path* : Text; *value* : Variant; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"path",
+					"Text",
+					"->"
+				],
+				[
+					"value",
+					"Variant",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get()": {
+			"Syntax": "**.get**( *path* : Text; *options* : Object )->result : Object",
+			"Params": [
+				[
+					"path",
+					"Text",
+					"->"
+				],
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"RealtimeClient": {
+		"get failed()": {
+			"Syntax": "**.get failed**()->failed : Boolean",
+			"Params": [
+				[
+					"failed",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get ready()": {
+			"Syntax": "**.get ready**()->ready : Boolean",
+			"Params": [
+				[
+					"ready",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get subscriptionIDs()": {
+			"Syntax": "**.get subscriptionIDs**()->ids : Collection",
+			"Params": [
+				[
+					"ids",
+					"Collection",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"terminate()": {
+			"Syntax": "**.terminate**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"stop()": {
+			"Syntax": "**.stop**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"unsubscribe()": {
+			"Syntax": "**.unsubscribe**( *id* : Text )->result : Boolean",
+			"Params": [
+				[
+					"id",
+					"Text",
+					"->"
+				],
+				[
+					"result",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"subscribe()": {
+			"Syntax": "**.subscribe**( *options* : Object )->subscription : cs.FirebaseTools.Subscription",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"->"
+				],
+				[
+					"subscription",
+					"cs.FirebaseTools.Subscription",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"context": {
+			"Syntax": "context : cs.FirebaseTools._Context"
+		}
+	},
+	"_Context": {
+		"fileOption()": {
+			"Syntax": "**.fileOption**( *args* : Object; *name* : Text; *file* : Variant; *overwrite* : Variant )->error : Object",
+			"Params": [
+				[
+					"args",
+					"Object",
+					"->"
+				],
+				[
+					"name",
+					"Text",
+					"->"
+				],
+				[
+					"file",
+					"Variant",
+					"->"
+				],
+				[
+					"overwrite",
+					"Variant",
+					"->"
+				],
+				[
+					"error",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"invoke()": {
+			"Syntax": "**.invoke**( *command* : Text; *args* : Object; *timeoutOverride* : Integer )->result : Object",
+			"Params": [
+				[
+					"command",
+					"Text",
+					"->"
+				],
+				[
+					"args",
+					"Object",
+					"->"
+				],
+				[
+					"timeoutOverride",
+					"Integer",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"protocolOptions()": {
+			"Syntax": "**.protocolOptions**()->options : Object",
+			"Params": [
+				[
+					"options",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"readInputFile()": {
+			"Syntax": "**.readInputFile**( *file* : 4D.File )->value : Variant",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"value",
+					"Variant",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"validationError()": {
+			"Syntax": "**.validationError**()->error : Object",
+			"Params": [
+				[
+					"error",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"cli": {
+			"Syntax": "cli : cs.FirebaseTools._CLI"
+		},
+		"debug": {
+			"Syntax": "debug : Boolean"
+		},
+		"proxy": {
+			"Syntax": "proxy : Object"
+		},
+		"timeoutMs": {
+			"Syntax": "timeoutMs : Integer"
+		},
+		"options": {
+			"Syntax": "options : Object"
+		},
+		"hasCredentials": {
+			"Syntax": "hasCredentials : Boolean"
+		},
+		"credentials": {
+			"Syntax": "credentials : 4D.File"
+		},
+		"hasProfile": {
+			"Syntax": "hasProfile : Boolean"
+		},
+		"hasCwd": {
+			"Syntax": "hasCwd : Boolean"
+		},
+		"account": {
+			"Syntax": "account : Text"
+		},
+		"project": {
+			"Syntax": "project : Text"
+		},
+		"profile": {
+			"Syntax": "profile : 4D.Folder"
+		},
+		"cwd": {
+			"Syntax": "cwd : 4D.Folder"
+		},
+		"target": {
+			"Syntax": "target : Text"
+		}
+	}
+}

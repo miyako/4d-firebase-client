@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FirebaseTools realtime NDJSON frame",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/frame"
+    }
+  ],
+  "$defs": {
+    "frame": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "seq",
+        "kind"
+      ],
+      "properties": {
+        "protocol": {
+          "const": 1
+        },
+        "epoch": {
+          "type": "string"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "enum": [
+            "hello",
+            "ready",
+            "subscribe",
+            "unsubscribe",
+            "status",
+            "event",
+            "authRefreshRequest",
+            "authRefreshResult",
+            "error",
+            "stop"
+          ]
+        },
+        "padding": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    }
+  }
+}

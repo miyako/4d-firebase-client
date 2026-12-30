@@ -1,0 +1,11 @@
+Usage: firebase remoteconfig:get [options]
+
+get a Firebase project's Remote Config template
+
+Options:
+  -v, --version-number <versionNumber>  grabs the specified version of the
+                                        template
+  -o, --output [filename]               write config output to a filename (if
+                                        omitted, will use the default file
+                                        path)
+  -h, --help                            display help for command

@@ -1,0 +1,8 @@
+Usage: firebase auth:export [options] [dataFile]
+
+export accounts from your Firebase project into a data file
+
+Options:
+  --format <format>  Format of exported data (csv, json). Ignored if <dataFile>
+                     has format extension.
+  -h, --help         display help for command
