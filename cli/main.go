@@ -9,7 +9,7 @@ import (
 	"os"
 )
 
-const cliVersion = "21.0.0"
+const cliVersion = "21.0.1"
 
 const maxRequest = 16 * 1024 * 1024
 

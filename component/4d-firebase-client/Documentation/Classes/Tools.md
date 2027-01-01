@@ -28,4 +28,4 @@ If ($result.ok)
 End if
 ```
 
-The CLI protocol probe returns `{"protocol":1,"version":"21.0.0"}`.
+The CLI protocol probe returns `{"protocol":1,"version":"21.0.1"}`.

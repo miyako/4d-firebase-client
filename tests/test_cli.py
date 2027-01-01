@@ -101,7 +101,7 @@ class CLITests(unittest.TestCase):
     def test_version_and_inspect(self):
         result = self.run_cli(["--version"])
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(json.loads(result.stdout), {"protocol": 1, "version": "21.0.0"})
+        self.assertEqual(json.loads(result.stdout), {"protocol": 1, "version": "21.0.1"})
         result = self.run_cli(["inspect", "--text", "世界"])
         self.assertEqual(json.loads(result.stdout), {"protocol": 1, "text": "世界"})
 
