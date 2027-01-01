@@ -6,6 +6,6 @@
   "cli": "firebase-agent",
   "language": "go",
   "feature": "Class-based wrapper for a closed catalog of firebase-tools commands, plus a Realtime Database subscription client",
-  "version": "0.1.0",
+  "version": "21.0.0",
   "feature_class": "Tools"
 }
