@@ -108,7 +108,7 @@ is restated normatively in this document.
 
 - Template: https://github.com/miyako/4d-component-template
   CLI-backed component structure, `_CLI` and `_Process` classes, protocol 1
-  finite JSON contract, Build / Bump version / CI workflow contract,
+  finite JSON contract, Build / CI workflow contract,
   prefix-free component versions, acceptance evidence model.
 - Dashboard: https://github.com/miyako/dashboard
   Long-running Go agent, NDJSON frames with epoch and sequence, cooperative
@@ -326,7 +326,6 @@ firebase-tools/
   tooling/compiler/               Compile project driver
   .github/workflows/
     build.yml
-    bump-version.yml
     ci.yml
 ```
 
@@ -1610,12 +1609,11 @@ hashes against the upstream release page. CI MUST NOT use `--record`.
 
 ### 15.3 Workflows
 
-`BUILD-004` Exactly three workflows, named **Build**, **Bump version** and
-**CI**, in `build.yml`, `bump-version.yml` and `ci.yml`, per the template
-workflow contract. No GitHub environments. Build is manual dispatch on
-`main` only, builds from the immutable dispatch SHA, and does not bump
-versions. Bump version is a separate source-only commit. CI is
-non-publishing.
+`BUILD-004` Exactly two release entry points, **Build** and **CI**, in
+`build.yml` and `ci.yml`, per the template workflow contract. No GitHub environments.
+**Build** is manual dispatch on `main` only. It reads the root plist, bumps and
+synchronizes version surfaces, commits the prepared source, and builds and preflights
+that prepared commit. **CI** is non-publishing.
 
 `BUILD-005` CI MUST run: Go tests with race detector and vet, Python unit
 tests, catalog drift check, validation vectors in Go, workflow contract
@@ -1643,15 +1641,17 @@ upload credential values.
 ```
 firebase-tools.zip
   firebase-tools.4dbase/
-    firebase-tools.4DZ
-    Libraries/                      compiler generated, outside .4DZ
-    Resources/bin/macOS/firebase-agent    universal, executable ZIP mode
-    Resources/bin/macOS/firebase          upstream, executable ZIP mode
-    Resources/bin/Windows/firebase-agent.exe
-    Resources/bin/Windows/firebase.exe
-    Resources/licenses/firebase-tools/...
-    Resources/logo.png, logo.svg
-    Documentation/Classes/...
+    Contents/
+      Info.plist
+      firebase-tools.4DZ
+      Libraries/                      compiler generated, outside .4DZ
+      Resources/bin/macOS/firebase-agent    universal, executable ZIP mode
+      Resources/bin/macOS/firebase          upstream, executable ZIP mode
+      Resources/bin/Windows/firebase-agent.exe
+      Resources/bin/Windows/firebase.exe
+      Resources/licenses/firebase-tools/...
+      Resources/logo.png, logo.svg
+      Documentation/Classes/...
 ```
 
 `BUILD-008` Packed `.4DZ` excludes `.4dm` source. ZIP order, timestamps and

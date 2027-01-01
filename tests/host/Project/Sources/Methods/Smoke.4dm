@@ -74,7 +74,7 @@ $report.version:=$result
 If (Not($result.ok))
 	$report.success:=False
 End if
-If ($result.value.version # "0.1.0")
+If ($result.value.version # "21.0.0")
 	$report.success:=False
 End if
 HOST_Phase:="missing executable"
