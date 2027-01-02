@@ -1,6 +1,6 @@
 {
   "name": "4d-firebase-client",
-  "version": "21.0.1",
+  "version": "21.0.2",
   "private": true,
   "description": "Class-based wrapper for a closed catalog of firebase-tools commands, plus a Realtime Database subscription client",
   "license": "MIT",

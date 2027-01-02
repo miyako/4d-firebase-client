@@ -15,7 +15,7 @@ release must use the prefix-free tag `0.1.0`.
 
 | Probe | Output |
 | --- | --- |
-| `firebase-agent --version` | `{"protocol":1,"version":"21.0.1"}` |
+| `firebase-agent --version` | `{"protocol":1,"version":"21.0.2"}` |
 
 ## Architecture
 
