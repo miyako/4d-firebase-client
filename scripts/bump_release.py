@@ -278,9 +278,21 @@ def plan(root, version, repository=None):
                     case["value"] = payload(case["value"])
                 seen += 1
         else:
+            escaped_old, escaped_new = re.escape(old), re.escape(version)
             for case in contract["cases"]:
                 if case.get("args") == ["--version"]:
                     case["stdout"] = payload(case["stdout"], placeholder=True)
+                    seen += 1
+                    continue
+                # A nondeterministic stream pattern can embed the component
+                # version (for example a tools.version response envelope).
+                # Rewrite the regex-escaped and plain forms so the pattern
+                # cannot survive a bump as a stale literal.
+                for field in ("stdoutPattern", "stderrPattern"):
+                    pattern = case.get(field)
+                    if not isinstance(pattern, str) or (old not in pattern and escaped_old not in pattern):
+                        continue
+                    case[field] = pattern.replace(escaped_old, escaped_new).replace(old, version)
                     seen += 1
         if not seen:
             raise ValueError(f"missing exact version contract assertions: {relative}")
